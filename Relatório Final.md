@@ -1,7 +1,7 @@
 # Mochilão de cinema
 Disciplina: Engenharia de Dados
 
-Nome: Hizadora Constanza Medina DAmbros
+Nome: Hizadora Constanza Medina DAmbros 
 
 ## Objetivo
 Contexto: Uma mochileira amante de cinema precisa escolher o destino das suas próximas férias entre uma das províncias do Canadá, considerando seu orçamento limitado e seu desejo de aproveitar as férias assistido muitos filmes.
