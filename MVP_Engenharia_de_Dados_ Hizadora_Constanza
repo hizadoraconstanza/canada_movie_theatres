@@ -8,7 +8,7 @@ Uma mochileira amante de cinema passará as férias de inverno de 2006/2007 no C
 
 Como toda mochileira, seu orçamento é limitado e por isso ela precisará escolher bem seu destino.
 
-Nossa mochileira irá analisar a quantidade de cinemas e o valor dos ingressos aos longos dos últimso anos.
+Nossa mochileira irá analisar a quantidade de cinemas e o valor dos ingressos aos longos dos últimos anos.
 
 ## Hipóteses
 
@@ -16,7 +16,7 @@ Nossa mochileira irá analisar a quantidade de cinemas e o valor dos ingressos a
 
 - Como o número de cinemas variou nas províncias ao longo dos anos?
 
-- Quais são as províncidas com maior e menor maior valor de ingresso?
+- Quais são as províncias com maior e menor maior valor de ingresso?
 
 - Como o valor do ingresso variou nas províncias ao longo dos anos?
   
@@ -24,9 +24,9 @@ Nossa mochileira irá analisar a quantidade de cinemas e o valor dos ingressos a
 ## Coleta, carga e modelagem dos dados
 - Coleta
 
-Dados disponibilizado pela University of Toronto e School of Cities em dataset denominado "Movie theatres and drive-ins".
+Dados disponibilizado pela University of Toronto e School of Cities no dataset "Movie theatres and drive-ins".
 
-Dataset contém uma série histórica de atributos de geografia, intraestrutura e operações dos cinemas das províncias do Canadá (1996 a 2005).
+Dataset contém uma série histórica de atributos de geografia, infraestrutura e operações dos cinemas das províncias do Canadá (1996 a 2005).
 
 - Carga dos dados
 
@@ -38,11 +38,9 @@ Modelagem em tabela esquema flat considerando também arquitetura em medalão.
 
 _Camada bronze_ - Tabela "canada_movie_theatre_bronze" com dados brutos.
 
-_Camada prata_ - Tabela "canada_movie_theatre_silver" com a retirada de dados em que todos os atributos estivessem com valores ausentes (nulos) para todos os atributos. 
+_Camada prata_ - Tabela "canada_movie_theatre_silver" com a retirada de dados nulos e instâncias com série histórico incompleta. 
 
-Observação - Essas operações resultaram em uma redução significativa da base de dados (de 99 para 53 instâncias).
-
-_Camada ouro_ - Tabela "cana_movie_theatre_gold" com a repedição dos valores tratadamo na tabela anterior
+_Camada ouro_ - Tabela "canada_movie_theatre_gold" com a repetição dos valores tratadamo na tabela anterior
 
 - Catálogo de dados
 
@@ -51,39 +49,41 @@ Características dos atributos são indicadas no catálogo de dados inserido no 
 ## Análise dos dados
 - Características do dataset e atributos
 
-Dataset possuí 99 instâncias, com 9 instâncias para cada uma das 11 províncias (em um dos casos temos um grupo de territórios, são eles "Yukon, Northwest Territories and Nunavut").
+Dataset possuia originalmente 99 instâncias, com 9 instâncias para cada uma das 11 províncias (em um dos casos temos um grupo de territórios, são eles "Yukon, Northwest Territories and Nunavut").
 
 Há atributos do tipo numérico (bigint e double) e categórico (string).
 
-Visualização das primeiras linhas do dataset demostrou a apresença de valores nulos, por isso foram realizadas três operações:
+Visualização das primeiras linhas do dataset demostrou a apresença de valores nulos, por isso foram realizadas:
 
 _Operação  1_ - Retirada de instâncias relacionadas ao 'ref_date' igual a '2001/2002' com valores nulos, pela ausência de valores a substituí-los.
-_Operação 2_ - Retirada de instâncias com atributos 'num_theatre' e 'average_ticket_prices' (de interesse para as hipóteses) com valores nulos, por ausênica de valores a substituí-los.
-_Operação 3_- Retirada de instâncias com 'location' igual a 'British Columbia' ou 'Prince Edward Island', por quanto inferir de registros históricos (restando apenas 5 e 2 registros, respctivamente, após as duas operações anteriores).
+_Operação 2_ - Retirada de instâncias com atributos 'num_theatre' e 'average_ticket_prices' com valores nulos, por ausêncica de valores a substituí-los.
+_Operação 3_- Retirada de instâncias com 'location' igual a 'British Columbia' ou 'Prince Edward Island', por quantidade inferir de registros históricos (restando apenas 5 e 2 registros, respectivamente, após as duas operações anteriores).
+
+Observação - Essas operações resultaram em uma redução significativa da base de dados (de 99 para 53 instâncias).
 
 ## Solução do problema
 
 ### Províncias com maior número de cinemas
 - As três províncias com maior número de cinemas (em média) ao longo dos anos são:  'Ontario', 'Quebec' e 'Saskatchewan'.
 
-- A província de 'Ontário' registrou a maior variação entre elas com desvio padrão de 19,15 (com máximo de 211 e nímimo de 159 cinemas).
+- A província de 'Ontário' registrou a maior variação entre elas com desvio padrão de 19,15 (com máximo de 211 e mímimo de 159 cinemas).
 
 - Também foi a única das três que apresentou redução geral no número de cinemas ao longo dos anos.
 
 ### Províncias com menor valor de ingresso
-- As três províncias com maior número de cinemas (em média) ao longo dos anos são:  'Saskatchewan', 'Manitoba' e 'Yukon, Northwest Territories and Nunavut'.
+- As três províncias com menor valor de ingresso (em média) ao longo dos anos são:  'Saskatchewan', 'Manitoba' e 'Yukon, Northwest Territories and Nunavut'.
 
 - A província 'Saskatchewan' registrou menor variação entre elas com desvio padrão menor que 1 (com máximo R$ 5,83 e mínimo R$ 4,00).
 
-- Todas as três províncias apresentaram valiação menor que 1 ao longo dos anose um aumento geral nos valores dos ingressos.
+- Todas as três províncias apresentaram variação menor que 1 ao longo dos anos e um aumento geral nos valores dos ingressos.
 
 
 ## Conclusão
-Uma mochileira amante de cinema construiu este dataset para encontrar o melhor destino para seus férias de inverno. 
+Uma mochileira amante de cinema construiu este dataset para encontrar o melhor destino para suas férias de inverno. 
 
-A análise do dataset envolveu prodominantemente a retirada de valores nulos, a fim de retirar valores que pudessem interferir nos atributos de interesse ('num_theatre' e 'average_ticket_prices') e aqueles que pudessem interferir nas análises por apresentar uma série histórica reduzida ('British Columbia' ou 'Prince Edward Island').  
+A análise do dataset envolveu predominantemente a retirada de valores nulos, a fim de retirar valores que pudessem interferir nos atributos de interesse ('num_theatre' e 'average_ticket_prices') e aqueles que pudessem interferir nas análises por apresentar uma série histórica reduzida ('British Columbia' ou 'Prince Edward Island').  
 
-Considerando-se o maior número de cinemas e menor variação desse número ao longo doa anos, as províncias mais ndicadas para a mochileira seriam 'Quebec' e 'Saskatchewan', porém considerando-se o menor valor de ingresso e sua variação, as províncias mais indicadas seriam 'Saskatchewan', 'Manitoba'.
+Considerando-se o maior número de cinemas e menor variação desse número ao longo doa anos, as províncias mais indicadas para a mochileira seriam 'Quebec' e 'Saskatchewan'. Já considerando-se o menor valor de ingresso e sua variação, as províncias mais indicadas seriam 'Saskatchewan' e 'Manitoba'. Assim a província de 'Saskatchewan' seria a mais 
 
 Também considerando-se as têndências observadas, é provável que qualquer dessas provícias que venha a ser escolhida pela mochileira aumente seu númeor de cinemas (o que será muito bom para a mochileira), mas também aumente o o valor do ingresso (o que não seria de seu interesse).
 
