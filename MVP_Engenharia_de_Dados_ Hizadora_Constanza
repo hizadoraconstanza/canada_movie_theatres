@@ -1,0 +1,65 @@
+# Negócio de cinema
+Disciplina: Engenharia de Dados
+
+Nome: Hizadora Constanza Medina DAmbros 
+
+## Contexto
+Contexto: Uma mochileira amante de cinema que apostar todas as suas fichas no "negócio de cimena" no Canadá, para isso ela precisará entender um pouoc mais como esse setor está organizado por lá. Essa mocihleria precisará entender as dimensões dos cinemas, os times que operam eles e os lucros advindo nesse setor nas diferentes províncias do país.
+
+## Hipóteses
+
+- Quais as províncias com maior média de número de cinemas e em quais anos registram os maiores e menores números de cinemas?
+
+- Quais são as províncidas com maior margem de lucro e qual foi a taxa de crescimento desse lucro ao longo dos anos?
+
+  
+
+## Coleta, carga e modelagem dos dados
+- Coleta
+
+Dados disponibilizado pela University of Toronto e School of Cities em dataset denominado "Movie theatres and drive-ins".
+
+Dataset contém uma série histórica de atributos de geografia, intraestrutura e operações dos cinemas das províncias do Canadá (1996 a 2005).
+
+- Carga dos dados
+
+Dados extraídos do site em arquivo .csv e importados na plataforma Databricks Free Edition.
+
+- Modelagem dos dados
+
+Modelagem em tabela esquema flat considerando também arquitetura em medalão.
+
+_Camada bronze_ - Tabela "canada_movie_theatre_bronze" com dados brutos.
+
+_Camada prata_ - Tabela "cana_movie_theatre_silver" com a retirada de dados em que todos os atributos estivessem com valores ausentes (nulos) para todos os atributos, além da exclusão de atributos sem relevância para as hipóteses.
+
+_Camada ouro_ - Tabela "cana_movie_theatre_gold" repetindo
+
+- Catálogo de dados
+
+Características dos atributos são indicadas no catálogo de dados inserido no Github em excel.
+
+## Análise dos dados
+- Características do dataset e atributos
+
+Dataset possuí 99 instâncias, com 9 instâncias para cada uma das 11 províncias (em um dos casos temos um grupo de territórios, são eles "Yukon, Northwest Territories and Nunavut").
+
+Há atributos do tipo numérico (bigint e double) referente ao xxxxx .
+
+Também apresenta atributos do tipo categórico (string) referentes a províncias e ano de referência.
+
+Visualização das primeiras linhas do dataset demostra a apresença de valores nulos para as instâncias referentes aos anos 2001/2202.
+
+## Solução do problema
+
+- As províncias com maior número de cinemas (em média) ao longo dos anos são:  'Ontario', 'Quebec', 'British Columbia', 'Alberta' e 'Saskatchewan'.
+
+- As provícias com menor número de cinemas (em média) ao longo dos anos são: 'Prince Edward Island', 'Yukon, Northwest Territories and Nunavut', 'Newfoundland and Labrador', 'New Brunswick' e 'Nova Scotia'.
+
+- A província de Ontário registrou grande variação no número de cinemas, incluse com uma redução do número de cinemas bastante acentuada de 211 para 159 
+
+- A provícia de Prince Edward Island registrou menor variação no número de cinemas xxxxx
+
+
+
+## Conclusão
