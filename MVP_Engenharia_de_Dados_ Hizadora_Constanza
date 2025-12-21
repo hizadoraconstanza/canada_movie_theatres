@@ -8,7 +8,7 @@ Contexto: Uma mochileira amante de cinema que apostar todas as suas fichas no "n
 
 ## Hipóteses
 
-- Quais as províncias com maior número de cinemas em média?
+- Quais as províncias com maior e menor número de cinemas ao longo dos anos?
 
 - Como o número de cinemas variou nas províncias ao logo dos anos?
 
@@ -58,31 +58,29 @@ Visualização das primeiras linhas do dataset demostra a apresença de valores 
 
 ### Províncias com maior número de cinemas
 
-- As cinco províncias com maior número de cinemas (em média) ao longo dos anos são:  'Ontario', 'Quebec', 'British Columbia', 'Alberta' e 'Saskatchewan'.
+- As três províncias com maior número de cinemas (em média) ao longo dos anos são:  'Ontario', 'Quebec' e 'Saskatchewan'.
 
-- A província de Ontário registrou a maior variação entre elas com desvio padrão de 19,15 (entre 211 e 159 cinemas).
+- A província de 'Ontário' registrou a maior variação entre elas com desvio padrão de 19,15 (com máximo de 211 e nímimo de 159 cinemas).
 
-- Outras quatro provícias registraram desvio padrão inferior a 10.
+- Outras outras duas provícias registraram desvio padrão inferior a 7,5.
 
-- Entre as cinco províncias a 'Saskatchewan', 'British Columbia' and 'Quebec' apresentaram aumento geral no número de cinemas ao longo dos anos, enquanto as outras duas apresentaram tendênica de redução
+- Entre essas províncias apenas 'Ontario' apresentou redução geral no número de cinemas ao longo dos anos.
 
-- A maioria das províncias apresentou seu menor número de cinemas entre 1996/1997 e o maior número de cinemas entre 2000/2001.
-
-- Essa aproximação entre os anos pode indicar a presença de um elemento em comum entre esses anos para a redução e aumento do número de cinemas.
+- Entre essas províncias todas apresentaram seu maior número de cinemas entre 2000/2001.
 
 ### Províncias com menor número de cinemas
 
-- As cinco provícias com menor número de cinemas (em média) ao longo dos anos são: 'Prince Edward Island', 'Yukon, Northwest Territories and Nunavut', 'Newfoundland and Labrador', 'New Brunswick' e 'Nova Scotia'.
+- As três provícias com menor número de cinemas (em média) ao longo dos anos são: 'Yukon, Northwest Territories and Nunavut', 'New Brunswick' e 'Newfoundland and Labrador'.
 
-- A provícia de Prince Edward Island registrou menor variação com desvio padrão de 0,53 (entre 4 e 3 cinemas).
+- A provícia de 'Yukon, Northwest Territories and Nunavut' registrou menor variação com desvio padrão de 0,53 (com máximo de 4 e nímimo de 6 cinemas).
 
-- Outras quatro provícias registraram desvio padrão inferior a 2.
+- Outras provícias registraram desvio padrão inferior a 1,9.
 
-- Entre as cinco províncias apenas 'Prince Edward Island' apresentou regução geral no número de cinemas ao longo dos anos, as outras quadro apresentaram tendênica de aumento
+- Entre essas províncias apenas 'New Brunswick' e 'Newfoundland and Labrador' apresentaram redução geral no número de cinemas ao longo dos anos.
 
-- A maioria das províncias apresentou seu menor número de cinemas entre 2004/2005, contudo há maior variação no ano com maior númeto de cinemas sendo de 1996/1997 a 2000/2002.
+- Entre essas províncias 'Yukon, Northwest Territories and Nunavut' e 'Newfoundland and Labrador' apresentaram seu menor número de cinemas em 1999/2000.
 
-- Esse distanciamento entre nos anos reduz a possibilidade de haver um elemento em comum entre esses anos para a redução e aumento do número de cinemas.
+
 
 
 
