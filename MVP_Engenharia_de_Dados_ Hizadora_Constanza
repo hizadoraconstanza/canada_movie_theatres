@@ -46,8 +46,10 @@ _Camada ouro_ - Tabela "canada_movie_theatre_gold" com a repetição dos valores
 
 Características dos atributos são indicadas no catálogo de dados inserido no Github em excel.
 
+| Atributos     | Descrição     | Tipo de Dado     |Unidade de Medida      | Valor Mínimo      | Valor Máximo      |Categorias      |
+
 ## Análise dos dados
-- Características do dataset e atributos
+- Características do dataset
 
 Dataset possuia originalmente 99 instâncias, com 9 instâncias para cada uma das 11 províncias (em um dos casos temos um grupo de territórios, são eles "Yukon, Northwest Territories and Nunavut").
 
@@ -59,7 +61,7 @@ _Operação  1_ - Retirada de instâncias relacionadas ao 'ref_date' igual a '20
 _Operação 2_ - Retirada de instâncias com atributos 'num_theatre' e 'average_ticket_prices' com valores nulos, por ausêncica de valores a substituí-los.
 _Operação 3_- Retirada de instâncias com 'location' igual a 'British Columbia' ou 'Prince Edward Island', por quantidade inferir de registros históricos (restando apenas 5 e 2 registros, respectivamente, após as duas operações anteriores).
 
-Observação - Essas operações resultaram em uma redução significativa da base de dados (de 99 para 53 instâncias).
+Essas operações resultaram em uma redução significativa da base de dados (de 99 para 53 instâncias).
 
 ## Solução do problema
 
@@ -83,16 +85,16 @@ Uma mochileira amante de cinema construiu este dataset para encontrar o melhor d
 
 A análise do dataset envolveu predominantemente a retirada de valores nulos, a fim de retirar valores que pudessem interferir nos atributos de interesse ('num_theatre' e 'average_ticket_prices') e aqueles que pudessem interferir nas análises por apresentar uma série histórica reduzida ('British Columbia' ou 'Prince Edward Island').  
 
-Considerando-se o maior número de cinemas e menor variação desse número ao longo doa anos, as províncias mais indicadas para a mochileira seriam 'Quebec' e 'Saskatchewan'. Já considerando-se o menor valor de ingresso e sua variação, as províncias mais indicadas seriam 'Saskatchewan' e 'Manitoba'. Assim a província de 'Saskatchewan' seria a mais 
+Considerando-se o maior número de cinemas e menor variação desse número ao longo doa anos, as províncias mais indicadas para a mochileira seriam 'Quebec' e 'Saskatchewan'. Já considerando-se o menor valor de ingresso e sua variação, as províncias mais indicadas seriam 'Saskatchewan' e 'Manitoba'. Assim a província de 'Saskatchewan' seria a mais indicada para a escolha das próximas férias de inverno.
 
-Também considerando-se as têndências observadas, é provável que qualquer dessas provícias que venha a ser escolhida pela mochileira aumente seu númeor de cinemas (o que será muito bom para a mochileira), mas também aumente o o valor do ingresso (o que não seria de seu interesse).
+Também considerando-se as tendências observadas, é provável que as províncias aumente seu número de cinemas (o que será muito bom para a mochileira), mas também aumentem o valor do ingresso (o que já não seria do seu interesse).
 
 ##Autoavaliação
-As análises realizadas buscaram respostas objetivas para o problema apresentado, considerando os recuros disponíveis pela estatística descritva. As médias média e desvio padrão propiciram a análise das sérias históricas e suas variações, permitindo descrever os eventos passados. Os valores de máximos e mínimos incluindo seu ano de ocorrênica, permitiram mlehor orientação na série histórica.
+As análises realizadas buscaram respostas objetivas para o problema apresentado, considerando os recursos disponíveis, principalmente a estatística descritiva. As médias média e desvio padrão propiciaram a análise das sérias históricas e suas variações, permitindo descrever os eventos passados. Já os valores de máximos e mínimos incluindo seu ano de ocorrência, permitiram melhor orientação na série histórica.
 
-Uitlizei a linguagem SQL pela primeira vez, embrora tenhamos utilizado a linguagem python em trabalhos anteriores, me propus a utilizar a outra linguagem para ampliar a experiênica com diferentes linguagens. Contudo a experiênca com linguagem SQL foi mais desafiadora, por isso também relaizei as análises em etapas bem segmentadas, para melhor acompanhamento delas.
+Me propus a utilizar a linguagem SQL para ampliar a experiencia, pois utilizamos a linguagem python nos trabalhos anteriores. Contudo a experiência com linguagem SQL foi mais desafiadora, por isso escolhi realizar as análises em etapas bem segmentadas, utilizando também comandos de agrupamento e ordenação dos dados para alcançar os objetivos propostos. 
 
-Também percebi na pele a grande diferença nas análises com dados persistentes, tendo refeito várias análises ao deparar com resultados insistentes ou perda de dados. Nesses momentos a arquitetura de medalhão mostrou seu grande valor para analisar informações ou recuperar dados.
-
-Acredito que a prática tenha sido uma boa base para relaizar análises mais profundas considerando os demais atributos que não foram explorados nessa análise e com certeza poderão trazer mais insits sobre quais províncias poderiam ser escolhidas.
+Esse desafio também se deveu a própria persistência dos dados, precisei refazer algumas etapas de análises anteriores, ou até mesmos substituir tabelas por inteiro. Nesses momentos a arquitetura de medalhão mostrou seu grande valor para rastrear etapas anteriores e redirecionar as análises.
+Acrescido a ele a qualidade do dataset também reduziu algumas possibilidades de análises, sendo necessário reduzir as análises de top 5 para top 3 das províncias com maior número de cinemas e menor valor de ingresso, além de ser necessário excluir duas províncias do estudo.
+De todo modo, acredito que essa experiência tenha agregado muito pelos novos desafios e por assentar bases que irão contribuir para realizar análises mais profundas considerando as relações com os demais atributos. 
 
