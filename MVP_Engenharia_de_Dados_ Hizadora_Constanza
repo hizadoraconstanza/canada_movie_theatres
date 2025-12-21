@@ -4,18 +4,21 @@ Disciplina: Engenharia de Dados
 Nome: Hizadora Constanza Medina DAmbros 
 
 ## Contexto
-Contexto: Uma mochileira amante de cinema que apostar todas as suas fichas no "negócio de cimena" no Canadá, para isso ela precisará entender um pouoc mais como esse setor está organizado por lá. Essa mocihleria precisará entender as dimensões dos cinemas, os times que operam eles e os lucros advindo nesse setor nas diferentes províncias do país.
+Uma mochileira amante de cinema passará as férias de inverno de 2006/2007 no Canadá.
+
+Como toda mochileira, seu orçamento é limitado e por isso ela precisará escolher bem seu destino.
+
+Nossa mochileira irá analisar a quantidade de cinemas e o valor dos ingressos aos longos dos últimso anos.
 
 ## Hipóteses
 
-- Quais as províncias com maior e menor número de cinemas ao longo dos anos?
+- Quais as províncias com maior número de cinemas ao longo dos anos?
 
-- Como o número de cinemas variou nas províncias ao logo dos anos?
+- Como o número de cinemas variou nas províncias ao longo dos anos?
 
-- Quais são as províncidas com maior margem de lucro?
+- Quais são as províncidas com maior e menor maior valor de ingresso?
 
-- Como a margem de lucro aumentou ou diminuiu ao longo dos anos?
-
+- Como o valor do ingresso variou nas províncias ao longo dos anos?
   
 
 ## Coleta, carga e modelagem dos dados
@@ -35,9 +38,11 @@ Modelagem em tabela esquema flat considerando também arquitetura em medalão.
 
 _Camada bronze_ - Tabela "canada_movie_theatre_bronze" com dados brutos.
 
-_Camada prata_ - Tabela "cana_movie_theatre_silver" com a retirada de dados em que todos os atributos estivessem com valores ausentes (nulos) para todos os atributos, além da exclusão de atributos sem relevância para as hipóteses.
+_Camada prata_ - Tabela "canada_movie_theatre_silver" com a retirada de dados em que todos os atributos estivessem com valores ausentes (nulos) para todos os atributos. 
 
-_Camada ouro_ - Tabela "cana_movie_theatre_gold" repetindo
+Observação - Essas operações resultaram em uma redução significativa da base de dados (de 99 para 53 instâncias).
+
+_Camada ouro_ - Tabela "cana_movie_theatre_gold" com a repedição dos valores tratadamo na tabela anterior
 
 - Catálogo de dados
 
@@ -48,40 +53,46 @@ Características dos atributos são indicadas no catálogo de dados inserido no 
 
 Dataset possuí 99 instâncias, com 9 instâncias para cada uma das 11 províncias (em um dos casos temos um grupo de territórios, são eles "Yukon, Northwest Territories and Nunavut").
 
-Há atributos do tipo numérico (bigint e double) referente ao xxxxx .
+Há atributos do tipo numérico (bigint e double) e categórico (string).
 
-Também apresenta atributos do tipo categórico (string) referentes a províncias e ano de referência.
+Visualização das primeiras linhas do dataset demostrou a apresença de valores nulos, por isso foram realizadas três operações:
 
-Visualização das primeiras linhas do dataset demostra a apresença de valores nulos para as instâncias referentes aos anos 2001/2202.
+_Operação  1_ - Retirada de instâncias relacionadas ao 'ref_date' igual a '2001/2002' com valores nulos, pela ausência de valores a substituí-los.
+_Operação 2_ - Retirada de instâncias com atributos 'num_theatre' e 'average_ticket_prices' (de interesse para as hipóteses) com valores nulos, por ausênica de valores a substituí-los.
+_Operação 3_- Retirada de instâncias com 'location' igual a 'British Columbia' ou 'Prince Edward Island', por quanto inferir de registros históricos (restando apenas 5 e 2 registros, respctivamente, após as duas operações anteriores).
 
 ## Solução do problema
 
 ### Províncias com maior número de cinemas
-
 - As três províncias com maior número de cinemas (em média) ao longo dos anos são:  'Ontario', 'Quebec' e 'Saskatchewan'.
 
 - A província de 'Ontário' registrou a maior variação entre elas com desvio padrão de 19,15 (com máximo de 211 e nímimo de 159 cinemas).
 
-- Outras outras duas provícias registraram desvio padrão inferior a 7,5.
+- Também foi a única das três que apresentou redução geral no número de cinemas ao longo dos anos.
 
-- Entre essas províncias apenas 'Ontario' apresentou redução geral no número de cinemas ao longo dos anos.
+### Províncias com menor valor de ingresso
+- As três províncias com maior número de cinemas (em média) ao longo dos anos são:  'Saskatchewan', 'Manitoba' e 'Yukon, Northwest Territories and Nunavut'.
 
-- Entre essas províncias todas apresentaram seu maior número de cinemas entre 2000/2001.
+- A província 'Saskatchewan' registrou menor variação entre elas com desvio padrão menor que 1 (com máximo R$ 5,83 e mínimo R$ 4,00).
 
-### Províncias com menor número de cinemas
-
-- As três provícias com menor número de cinemas (em média) ao longo dos anos são: 'Yukon, Northwest Territories and Nunavut', 'New Brunswick' e 'Newfoundland and Labrador'.
-
-- A provícia de 'Yukon, Northwest Territories and Nunavut' registrou menor variação com desvio padrão de 0,53 (com máximo de 4 e nímimo de 6 cinemas).
-
-- Outras provícias registraram desvio padrão inferior a 1,9.
-
-- Entre essas províncias apenas 'New Brunswick' e 'Newfoundland and Labrador' apresentaram redução geral no número de cinemas ao longo dos anos.
-
-- Entre essas províncias 'Yukon, Northwest Territories and Nunavut' e 'Newfoundland and Labrador' apresentaram seu menor número de cinemas em 1999/2000.
-
-
-
+- Todas as três províncias apresentaram valiação menor que 1 ao longo dos anose um aumento geral nos valores dos ingressos.
 
 
 ## Conclusão
+Uma mochileira amante de cinema construiu este dataset para encontrar o melhor destino para seus férias de inverno. 
+
+A análise do dataset envolveu prodominantemente a retirada de valores nulos, a fim de retirar valores que pudessem interferir nos atributos de interesse ('num_theatre' e 'average_ticket_prices') e aqueles que pudessem interferir nas análises por apresentar uma série histórica reduzida ('British Columbia' ou 'Prince Edward Island').  
+
+Considerando-se o maior número de cinemas e menor variação desse número ao longo doa anos, as províncias mais ndicadas para a mochileira seriam 'Quebec' e 'Saskatchewan', porém considerando-se o menor valor de ingresso e sua variação, as províncias mais indicadas seriam 'Saskatchewan', 'Manitoba'.
+
+Também considerando-se as têndências observadas, é provável que qualquer dessas provícias que venha a ser escolhida pela mochileira aumente seu númeor de cinemas (o que será muito bom para a mochileira), mas também aumente o o valor do ingresso (o que não seria de seu interesse).
+
+##Autoavaliação
+As análises realizadas buscaram respostas objetivas para o problema apresentado, considerando os recuros disponíveis pela estatística descritva. As médias média e desvio padrão propiciram a análise das sérias históricas e suas variações, permitindo descrever os eventos passados. Os valores de máximos e mínimos incluindo seu ano de ocorrênica, permitiram mlehor orientação na série histórica.
+
+Uitlizei a linguagem SQL pela primeira vez, embrora tenhamos utilizado a linguagem python em trabalhos anteriores, me propus a utilizar a outra linguagem para ampliar a experiênica com diferentes linguagens. Contudo a experiênca com linguagem SQL foi mais desafiadora, por isso também relaizei as análises em etapas bem segmentadas, para melhor acompanhamento delas.
+
+Também percebi na pele a grande diferença nas análises com dados persistentes, tendo refeito várias análises ao deparar com resultados insistentes ou perda de dados. Nesses momentos a arquitetura de medalhão mostrou seu grande valor para analisar informações ou recuperar dados.
+
+Acredito que a prática tenha sido uma boa base para relaizar análises mais profundas considerando os demais atributos que não foram explorados nessa análise e com certeza poderão trazer mais insits sobre quais províncias poderiam ser escolhidas.
+
